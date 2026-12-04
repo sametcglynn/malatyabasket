@@ -2,15 +2,57 @@ window.VERI = {
   "fkAlt": "2026/27 — Yerel Lig Müsabakaları",
   "fkNot": "Hazırlık, okul ve 3x3 müsabakaları için ayrı bültenler yayımlanır.",
   "aylar": [
-    { "ay": "Aralık", "yil": 2026, "aktif": true, "dosyalar": [
-      { "ad": "05.12.2026 ATAMASI", "url": "05_12-06_12_ATAMA_1.pdf" }
-    ]},
-    { "ay": "Ocak", "yil": 2027, "aktif": true, "dosyalar": [] },
-    { "ay": "Şubat", "yil": 2027, "aktif": false, "dosyalar": [] },
-    { "ay": "Mart", "yil": 2027, "aktif": false, "dosyalar": [] },
-    { "ay": "Nisan", "yil": 2027, "aktif": false, "dosyalar": [] },
-    { "ay": "Mayıs", "yil": 2027, "aktif": false, "dosyalar": [] },
-    { "ay": "Haziran", "yil": 2027, "aktif": false, "dosyalar": [] }
+    {
+      "ay": "Aralık",
+      "yil": 2026,
+      "aktif": true,
+      "dosyalar": [
+        {
+          "ad": "05.12.2026 ATAMASI",
+          "url": "05_12-06_12_ATAMA_1.pdf"
+        },
+        {
+          "ad": "samet deneme yapıyor",
+          "url": "sametdeneme.pdf"
+        }
+      ]
+    },
+    {
+      "ay": "Ocak",
+      "yil": 2027,
+      "aktif": true,
+      "dosyalar": []
+    },
+    {
+      "ay": "Şubat",
+      "yil": 2027,
+      "aktif": false,
+      "dosyalar": []
+    },
+    {
+      "ay": "Mart",
+      "yil": 2027,
+      "aktif": false,
+      "dosyalar": []
+    },
+    {
+      "ay": "Nisan",
+      "yil": 2027,
+      "aktif": false,
+      "dosyalar": []
+    },
+    {
+      "ay": "Mayıs",
+      "yil": 2027,
+      "aktif": false,
+      "dosyalar": []
+    },
+    {
+      "ay": "Haziran",
+      "yil": 2027,
+      "aktif": false,
+      "dosyalar": []
+    }
   ],
   "haberler": [
     {
