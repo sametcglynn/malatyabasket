@@ -8,10 +8,6 @@ window.VERI = {
       "aktif": true,
       "dosyalar": [
         {
-          "ad": "samet deneme yapıyor",
-          "url": "sametdeneme.pdf"
-        },
-        {
           "ad": "05.12.2026 ATAMASI",
           "url": "05_12-06_12_ATAMA_1.pdf"
         }
