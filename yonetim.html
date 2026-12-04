@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Site Yönetimi — malatyabasket.com</title>
+<style>
+:root{--bg:#f4f6fa;--surface:#fff;--ink:#0e1b33;--muted:#5b6678;--line:#dde2ec;--navy:#0f2a4d;--orange:#f26a21;--ok:#1a7f4b;--bad:#c0392b;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+.bar{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;padding:12px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.bar b{font-size:18px}
+#durum{font-size:14px;opacity:.9}
+#durum.kirli{color:#ffd9bf;font-weight:700;opacity:1}
+main{max-width:860px;margin:0 auto;padding:16px}
+section{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;margin:0 0 16px}
+h2{margin:0 0 4px;font-size:20px}
+h3{margin:18px 0 8px;font-size:16px}
+.ipucu{color:var(--muted);font-size:14px;margin:0 0 14px}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
+input[type=text],input[type=date],input[type=number],input[type=password],select,textarea{width:100%;padding:10px 12px;border:1px solid #b9c2d3;border-radius:6px;font:inherit;background:#fff;color:var(--ink)}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid var(--orange);outline-offset:1px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+.row>*{flex:1 1 160px}
+button{font:inherit;font-weight:600;border:0;border-radius:6px;padding:10px 16px;cursor:pointer}
+.b-main{background:var(--orange);color:#fff}
+.b-main:hover{filter:brightness(1.07)}
+.b-save{background:#fff;color:var(--navy)}
+.b-sec{background:#e6ebf4;color:var(--navy)}
+.b-del{background:#fbe9e7;color:var(--bad);padding:6px 10px;font-size:14px}
+.b-mini{background:#e6ebf4;color:var(--navy);padding:6px 10px;font-size:14px}
+.item{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:6px;margin-bottom:8px;background:var(--bg)}
+.item .t{flex:1;min-width:0}
+.item .t b{display:block;overflow-wrap:anywhere}
+.item .t small{color:var(--muted);overflow-wrap:anywhere}
+.bos{color:var(--muted);font-style:italic;padding:8px 0}
+.chk{display:flex;align-items:center;gap:8px;font-weight:600;margin:12px 0}
+.chk input{width:20px;height:20px;accent-color:var(--orange)}
+.adimlar{background:#fff7f1;border:1px solid #f6c9a8;border-radius:8px;padding:14px 18px}
+.adimlar ol{margin:6px 0 0;padding-left:20px}
+.adimlar li{margin:4px 0}
+.mesaj{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 18px;border-radius:8px;box-shadow:0 4px 16px rgba(0,0,0,.3);max-width:calc(100% - 32px);display:none;z-index:9}
+.dosyasec{padding:8px 12px;background:#fff;border:1px dashed #9aa5b8}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.b-pub{background:var(--orange);color:#fff}
+.b-pub:disabled{opacity:.6;cursor:wait}
+#durum.ok{color:#9be7bd;font-weight:700;opacity:1}
+#durum.hata{color:#ffb3a8;font-weight:700;opacity:1}
+details{margin:8px 0}
+summary{cursor:pointer;font-weight:600;padding:6px 0}
+.bag-ok{color:var(--ok);font-weight:700}
+.bag-yok{color:var(--bad);font-weight:700}
+.adimlar code{background:#fff;border:1px solid #f0d3bd;padding:1px 5px;border-radius:4px}
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <b>Site Yönetimi</b>
+  <span id="durum">Değişiklik yok</span>
+  <span class="btns">
+    <button class="b-pub" id="yayinla" type="button">Siteyi güncelle</button>
+    <button class="b-save" id="indir" type="button" title="GitHub bağlantısı olmadan, elle yüklemek için">veri.js indir</button>
+  </span>
+</div>
+
+<main>
+
+<section class="adimlar">
+  <b>Nasıl çalışır?</b>
+  <ol>
+    <li>Aşağıdan istediğiniz değişikliği yapın (bülten ekle, haber ekle, sil…).</li>
+    <li>Üstteki turuncu <b>“Siteyi güncelle”</b> düğmesine basın. PDF’ler, resimler ve <code>veri.js</code> GitHub’a kendiliğinden yüklenir.</li>
+    <li>1-2 dakika bekleyin, site güncellenir. Başka bir şey yapmanız gerekmez.</li>
+  </ol>
+</section>
+
+<section id="baglanti">
+  <h2>GitHub bağlantısı</h2>
+  <p class="ipucu" id="bagDurum"></p>
+  <details id="bagDetay">
+    <summary>Bağlantı ayarları (bir kere doldurulur)</summary>
+    <label for="gOwner">GitHub kullanıcı adınız</label>
+    <input type="text" id="gOwner" placeholder="Örn: ahmetyilmaz" autocomplete="off">
+    <label for="gRepo">Depo (repository) adı</label>
+    <input type="text" id="gRepo" placeholder="Örn: malatyabasket" autocomplete="off">
+    <label for="gKlasor">Site klasörü (genelde boş bırakın)</label>
+    <input type="text" id="gKlasor" placeholder="Siteniz “docs” klasöründeyse docs yazın" autocomplete="off">
+    <label for="gToken">GitHub anahtarı (token)</label>
+    <input type="password" id="gToken" placeholder="github_pat_..." autocomplete="off">
+    <p class="ipucu" style="margin-top:6px">Anahtar yalnızca bu bilgisayarın/telefonun tarayıcısında saklanır. Başkasıyla paylaşmayın.</p>
+    <p class="row" style="margin-top:10px">
+      <button class="b-main" id="gKaydet" type="button">Kaydet ve dene</button>
+      <button class="b-del" id="gSil" type="button">Bağlantıyı kaldır</button>
+    </p>
+    <details>
+      <summary>Anahtar (token) nasıl alınır?</summary>
+      <ol class="ipucu" style="line-height:1.7">
+        <li>github.com’a girin, sağ üstteki profil resminize basıp <b>Settings</b>’e girin.</li>
+        <li>Sol menünün en altından <b>Developer settings</b> → <b>Personal access tokens</b> → <b>Fine-grained tokens</b> seçin.</li>
+        <li><b>Generate new token</b> düğmesine basın.</li>
+        <li><b>Token name:</b> <code>site-yonetimi</code> yazın. <b>Expiration:</b> en uzun süreyi seçin.</li>
+        <li><b>Repository access</b> bölümünde <b>Only select repositories</b> seçip sitenizin deposunu işaretleyin.</li>
+        <li><b>Permissions</b> → <b>Repository permissions</b> altında <b>Contents</b> satırını bulup <b>Read and write</b> yapın.</li>
+        <li>En alttaki <b>Generate token</b>’a basın. Çıkan <code>github_pat_…</code> ile başlayan yazıyı kopyalayıp yukarıdaki “GitHub anahtarı” kutusuna yapıştırın. Bu yazı bir daha gösterilmez.</li>
+      </ol>
+    </details>
+  </details>
+</section>
+
+<section>
+  <h2>Fikstür bültenleri</h2>
+  <p class="ipucu">Ay seçin, PDF’i ekleyin. Kutu turuncu “Güncel” olsun istiyorsanız aşağıdaki kutuyu işaretleyin (PDF eklenince zaten turuncu olur).</p>
+
+  <label for="aySec">Ay</label>
+  <select id="aySec"></select>
+
+  <label class="chk"><input type="checkbox" id="aktif"> Bu ayın kutusu turuncu (Güncel) görünsün</label>
+
+  <h3>Bu aydaki bültenler</h3>
+  <div id="dosyaListe"></div>
+
+  <h3>Yeni bülten ekle</h3>
+  <label for="dAd">Görünecek isim</label>
+  <input type="text" id="dAd" placeholder="Örn: 12.12.2026 Maç Ataması">
+  <label for="dFile">PDF dosyası (bilgisayarınızdan seçin)</label>
+  <input type="file" id="dFile" accept=".pdf,application/pdf" class="dosyasec">
+  <label for="dUrl">Dosya adı (otomatik dolar)</label>
+  <input type="text" id="dUrl" placeholder="Örn: 12_12_ATAMA.pdf">
+  <p class="ipucu" style="margin-top:6px">Seçtiğiniz PDF’i siteye ayrıca yüklemeyi unutmayın; burada sadece adı kaydedilir.</p>
+  <button class="b-main" id="dEkle" type="button">Bülteni ekle</button>
+
+  <h3>Yeni ay ekle / ayı sil</h3>
+  <div class="row">
+    <div><label for="yAy">Ay</label><select id="yAy"></select></div>
+    <div><label for="yYil">Yıl</label><input type="number" id="yYil" value="2027"></div>
+    <div><button class="b-sec" id="ayEkle" type="button" style="width:100%">Ay ekle</button></div>
+  </div>
+  <p style="margin:12px 0 0"><button class="b-del" id="aySil" type="button">Seçili ayı sil</button></p>
+</section>
+
+<section>
+  <h2>Haberler</h2>
+  <p class="ipucu">Yeni haber en üstte görünür (tarihe göre sıralanır).</p>
+  <div id="haberListe"></div>
+
+  <h3>Yeni haber ekle</h3>
+  <div class="row">
+    <div><label for="hTarih">Tarih</label><input type="date" id="hTarih"></div>
+    <div><label for="hKat">Tür</label>
+      <select id="hKat"><option>Haber</option><option>Duyuru</option><option>Sonuç</option></select></div>
+  </div>
+  <label for="hBaslik">Başlık</label>
+  <input type="text" id="hBaslik">
+  <label for="hOzet">Kısa özet (kartta görünür)</label>
+  <input type="text" id="hOzet">
+  <label for="hMetin">Haber metni (boş bırakırsanız özet gösterilir)</label>
+  <textarea id="hMetin"></textarea>
+  <label for="hFile">Resim (isteğe bağlı)</label>
+  <input type="file" id="hFile" accept="image/*" class="dosyasec">
+  <label for="hResim">Resim dosya adı (otomatik dolar)</label>
+  <input type="text" id="hResim" placeholder="Örn: turnuva.jpg">
+  <p class="ipucu" style="margin-top:6px">Resmi de siteye ayrıca yüklemeyi unutmayın.</p>
+  <button class="b-main" id="hEkle" type="button">Haberi ekle</button>
+</section>
+
+<section>
+  <h2>Fikstür bölümü yazıları</h2>
+  <label for="gAlt">Başlığın yanındaki küçük yazı</label>
+  <input type="text" id="gAlt">
+  <label for="gNot">Tabloların altındaki not</label>
+  <input type="text" id="gNot">
+</section>
+
+</main>
+<div class="mesaj" id="mesaj" role="status"></div>
+
+<script>
+const AYLAR=["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"];
+const $ = id => document.getElementById(id);
+let S, kirli=false, secili=0;
+const BEKLEYEN={};   // yüklenmeyi bekleyen dosyalar: ad -> File
+let AYAR={owner:"",repo:"",klasor:"",token:""};
+
+function mesaj(t){
+  const m=$("mesaj"); m.textContent=t; m.style.display="block";
+  clearTimeout(mesaj.t); mesaj.t=setTimeout(()=>m.style.display="none",3500);
+}
+function durumYaz(t,c){ $("durum").textContent=t; $("durum").className=c||""; }
+function degisti(){
+  kirli=true; durumYaz("● Yayınlanmamış değişiklik var — “Siteyi güncelle”ye basın","kirli");
+}
+function sirala(){ S.aylar.sort((a,b)=>(a.yil*12+AYLAR.indexOf(a.ay))-(b.yil*12+AYLAR.indexOf(b.ay))); }
+function bugun(){ const d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function trTarih(s){ const p=s.split("-"); return p[2]+"."+p[1]+"."+p[0]; }
+function el(tag,attrs,...kids){
+  const e=document.createElement(tag);
+  for(const k in (attrs||{})){ if(k==="onclick") e.onclick=attrs[k]; else if(k==="class") e.className=attrs[k]; else e.setAttribute(k,attrs[k]); }
+  kids.forEach(x=>e.append(x)); return e;
+}
+
+/* ---- Bültenler ---- */
+function ayDoldur(){
+  const s=$("aySec"); s.innerHTML="";
+  S.aylar.forEach((m,i)=>{ const o=el("option",{value:i},m.ay+" "+m.yil); s.append(o); });
+  if(secili>=S.aylar.length) secili=Math.max(0,S.aylar.length-1);
+  s.value=secili;
+  dosyaYaz();
+}
+function dosyaYaz(){
+  const m=S.aylar[secili], box=$("dosyaListe"); box.innerHTML="";
+  if(!m){ box.append(el("div",{class:"bos"},"Henüz ay yok. Aşağıdan ay ekleyin.")); $("aktif").checked=false; $("aktif").disabled=true; return; }
+  $("aktif").disabled=false; $("aktif").checked=!!m.aktif;
+  if(!m.dosyalar.length) box.append(el("div",{class:"bos"},"Bu ay için henüz bülten yok."));
+  m.dosyalar.forEach((d,i)=>{
+    box.append(el("div",{class:"item"},
+      el("div",{class:"t"},el("b",{},d.ad),el("small",{},d.url)),
+      el("button",{class:"b-mini",type:"button",title:"Yukarı",onclick:()=>tasi(i,-1)},"▲"),
+      el("button",{class:"b-mini",type:"button",title:"Aşağı",onclick:()=>tasi(i,1)},"▼"),
+      el("button",{class:"b-del",type:"button",onclick:()=>{ if(confirm("“"+d.ad+"” silinsin mi?")){ m.dosyalar.splice(i,1); degisti(); dosyaYaz(); } }},"Sil")
+    ));
+  });
+}
+function tasi(i,y){
+  const a=S.aylar[secili].dosyalar, j=i+y; if(j<0||j>=a.length) return;
+  [a[i],a[j]]=[a[j],a[i]]; degisti(); dosyaYaz();
+}
+$("aySec").onchange=e=>{ secili=+e.target.value; dosyaYaz(); };
+$("aktif").onchange=e=>{ S.aylar[secili].aktif=e.target.checked; degisti(); };
+$("dFile").onchange=e=>{
+  const f=e.target.files[0]; if(!f) return;
+  $("dUrl").value=f.name;
+  if(!$("dAd").value.trim()) $("dAd").value=f.name.replace(/\.pdf$/i,"").replace(/_/g," ");
+};
+$("dEkle").onclick=()=>{
+  const m=S.aylar[secili]; if(!m){ mesaj("Önce bir ay ekleyin."); return; }
+  const ad=$("dAd").value.trim(); let url=$("dUrl").value.trim();
+  if(!ad){ mesaj("Görünecek ismi yazın."); $("dAd").focus(); return; }
+  if(!url){ mesaj("PDF dosyasını seçin veya dosya adını yazın."); return; }
+  if(!/\.pdf$/i.test(url)) url+=".pdf";
+  if($("dFile").files[0]) BEKLEYEN[url]=$("dFile").files[0];
+  m.dosyalar.push({ad,url}); m.aktif=true;
+  $("dAd").value=""; $("dUrl").value=""; $("dFile").value="";
+  degisti(); dosyaYaz(); mesaj("Bülten eklendi. Şimdi “Siteyi güncelle”ye basın.");
+};
+$("ayEkle").onclick=()=>{
+  const ay=$("yAy").value, yil=+$("yYil").value;
+  if(!yil){ mesaj("Yılı yazın."); return; }
+  if(S.aylar.some(m=>m.ay===ay&&m.yil===yil)){ mesaj("Bu ay zaten var."); return; }
+  S.aylar.push({ay,yil,aktif:false,dosyalar:[]}); sirala();
+  secili=S.aylar.findIndex(m=>m.ay===ay&&m.yil===yil);
+  degisti(); ayDoldur(); mesaj(ay+" "+yil+" eklendi.");
+};
+$("aySil").onclick=()=>{
+  const m=S.aylar[secili]; if(!m) return;
+  if(!confirm(m.ay+" "+m.yil+" ve içindeki bülten kayıtları silinsin mi?")) return;
+  S.aylar.splice(secili,1); degisti(); ayDoldur();
+};
+
+/* ---- Haberler ---- */
+function haberYaz(){
+  const box=$("haberListe"); box.innerHTML="";
+  if(!S.haberler.length) box.append(el("div",{class:"bos"},"Henüz haber yok."));
+  S.haberler.map((n,i)=>({n,i})).sort((a,b)=>b.n.date.localeCompare(a.n.date)).forEach(({n,i})=>{
+    box.append(el("div",{class:"item"},
+      el("div",{class:"t"},el("b",{},n.title),el("small",{},n.category+" · "+trTarih(n.date))),
+      el("button",{class:"b-del",type:"button",onclick:()=>{ if(confirm("“"+n.title+"” silinsin mi?")){ S.haberler.splice(i,1); degisti(); haberYaz(); } }},"Sil")
+    ));
+  });
+}
+$("hFile").onchange=e=>{ const f=e.target.files[0]; if(f) $("hResim").value=f.name; };
+$("hEkle").onclick=()=>{
+  const date=$("hTarih").value, title=$("hBaslik").value.trim(), summary=$("hOzet").value.trim(), body=$("hMetin").value.trim();
+  if(!date){ mesaj("Tarihi seçin."); return; }
+  if(!title){ mesaj("Başlığı yazın."); $("hBaslik").focus(); return; }
+  const resim=$("hResim").value.trim();
+  if(resim && $("hFile").files[0]) BEKLEYEN[resim]=$("hFile").files[0];
+  S.haberler.push({date,category:$("hKat").value,title,summary:summary||title,body,image:resim});
+  ["hBaslik","hOzet","hMetin","hResim","hFile"].forEach(i=>$(i).value="");
+  degisti(); haberYaz(); mesaj("Haber eklendi. Şimdi “Siteyi güncelle”ye basın.");
+};
+
+/* ---- Genel yazılar ---- */
+$("gAlt").oninput=e=>{ S.fkAlt=e.target.value; degisti(); };
+$("gNot").oninput=e=>{ S.fkNot=e.target.value; degisti(); };
+
+/* ---- Kaydet (indir) ---- */
+$("indir").onclick=()=>{
+  const icerik="window.VERI = "+JSON.stringify(S,null,2)+";\n";
+  const blob=new Blob([icerik],{type:"text/javascript;charset=utf-8"});
+  const a=el("a",{href:URL.createObjectURL(blob),download:"veri.js"});
+  document.body.append(a); a.click(); a.remove();
+  durumYaz("veri.js indirildi — GitHub’a elle yükleyin");
+  mesaj("veri.js indirildi. PDF/resim eklediyseniz onları da GitHub’a yüklemeyi unutmayın.");
+};
+window.addEventListener("beforeunload",e=>{ if(kirli){ e.preventDefault(); e.returnValue=""; } });
+
+/* ---- GitHub bağlantısı ---- */
+function ayarOku(){ try{ const a=JSON.parse(localStorage.getItem("yonetimAyar")||"null"); if(a) AYAR=Object.assign(AYAR,a); }catch(e){} }
+function ayarYaz(){ try{ localStorage.setItem("yonetimAyar",JSON.stringify(AYAR)); }catch(e){} }
+function ayarTamam(){ return !!(AYAR.owner&&AYAR.repo&&AYAR.token); }
+function yol(ad){ const k=(AYAR.klasor||"").replace(/^\/+|\/+$/g,""); return (k?k+"/":"")+ad; }
+function bagGoster(ok,metin){
+  const d=$("bagDurum"); d.textContent=metin; d.className=ok?"bag-ok":"bag-yok";
+}
+function ayarDoldur(){
+  $("gOwner").value=AYAR.owner; $("gRepo").value=AYAR.repo; $("gKlasor").value=AYAR.klasor; $("gToken").value=AYAR.token;
+  if(ayarTamam()){ bagGoster(true,"Bağlı: "+AYAR.owner+"/"+AYAR.repo); $("bagDetay").open=false; }
+  else { bagGoster(false,"Henüz bağlanmadı. “Siteyi güncelle” düğmesinin çalışması için aşağıdaki bilgileri bir kere doldurun."); $("bagDetay").open=true; }
+}
+function ghUrl(ek){ return "https://api.github.com/repos/"+encodeURIComponent(AYAR.owner)+"/"+encodeURIComponent(AYAR.repo)+(ek||""); }
+function ghFetch(url,method,body,accept){
+  const h={"Accept":accept||"application/vnd.github+json","Authorization":"Bearer "+AYAR.token,"X-GitHub-Api-Version":"2022-11-28"};
+  if(body) h["Content-Type"]="application/json";
+  return fetch(url,{method:method||"GET",cache:"no-store",headers:h,body:body?JSON.stringify(body):undefined});
+}
+function contentsUrl(ad){ return ghUrl("/contents/"+yol(ad).split("/").map(encodeURIComponent).join("/")); }
+async function hataMesaji(r){
+  let m=""; try{ m=(await r.json()).message||""; }catch(e){}
+  if(r.status===401) return "Anahtar (token) yanlış ya da süresi dolmuş. Bağlantı ayarlarından yenisini girin.";
+  if(r.status===403) return "Anahtarın bu depoya yazma izni yok. Contents → Read and write olmalı. ("+m+")";
+  if(r.status===404) return "Depo bulunamadı. Kullanıcı adı, depo adı ve anahtarın bu depoyu kapsadığını kontrol edin.";
+  if(r.status===409||r.status===422) return "Çakışma oldu, birkaç saniye sonra tekrar deneyin. ("+m+")";
+  return "GitHub hatası "+r.status+(m?": "+m:"");
+}
+async function dosyaYukle(ad,b64,mesajMetni){
+  const url=contentsUrl(ad);
+  let sha; const g=await ghFetch(url);
+  if(g.ok){ sha=(await g.json()).sha; } else if(g.status!==404){ throw new Error(await hataMesaji(g)); }
+  const body={message:mesajMetni,content:b64}; if(sha) body.sha=sha;
+  const r=await ghFetch(url,"PUT",body);
+  if(!r.ok) throw new Error(await hataMesaji(r));
+}
+function dosyaB64(f){ return new Promise((res,rej)=>{ const r=new FileReader();
+  r.onload=()=>res(String(r.result).split(",")[1]); r.onerror=()=>rej(new Error("Dosya okunamadı: "+f.name)); r.readAsDataURL(f); }); }
+function metinB64(s){ const b=new TextEncoder().encode(s); let x=""; for(let i=0;i<b.length;i++) x+=String.fromCharCode(b[i]); return btoa(x); }
+
+$("gKaydet").onclick=async()=>{
+  AYAR={owner:$("gOwner").value.trim(),repo:$("gRepo").value.trim(),klasor:$("gKlasor").value.trim(),token:$("gToken").value.trim()};
+  if(!ayarTamam()){ bagGoster(false,"Kullanıcı adı, depo adı ve anahtarın üçü de gerekli."); return; }
+  bagGoster(true,"Deneniyor…");
+  try{
+    const r=await ghFetch(ghUrl());
+    if(!r.ok){ bagGoster(false,await hataMesaji(r)); return; }
+    const j=await r.json();
+    if(j.permissions && j.permissions.push===false){ bagGoster(false,"Depoya bağlanıldı ama anahtarın yazma izni yok (Contents → Read and write)."); return; }
+    ayarYaz(); bagGoster(true,"Bağlı: "+(j.full_name||AYAR.owner+"/"+AYAR.repo)); $("bagDetay").open=false;
+    mesaj("GitHub bağlantısı çalışıyor.");
+  }catch(e){ bagGoster(false,"Bağlanılamadı. İnternetinizi kontrol edin."); }
+};
+$("gSil").onclick=()=>{
+  if(!confirm("Kayıtlı GitHub bilgileri bu tarayıcıdan silinsin mi?")) return;
+  AYAR={owner:"",repo:"",klasor:"",token:""}; try{ localStorage.removeItem("yonetimAyar"); }catch(e){}
+  ayarDoldur();
+};
+
+/* ---- Siteyi güncelle (GitHub'a yükle) ---- */
+$("yayinla").onclick=async()=>{
+  if(!ayarTamam()){ $("bagDetay").open=true; $("baglanti").scrollIntoView({behavior:"smooth"}); mesaj("Önce GitHub bağlantısını kaydedin."); return; }
+  const kullanilan=new Set();
+  S.aylar.forEach(m=>m.dosyalar.forEach(d=>kullanilan.add(d.url)));
+  S.haberler.forEach(n=>{ if(n.image) kullanilan.add(n.image); });
+  const liste=Object.keys(BEKLEYEN).filter(k=>kullanilan.has(k));
+  const toplam=liste.length+1; let sira=0;
+  const btn=$("yayinla"); btn.disabled=true;
+  try{
+    for(const ad of liste){
+      sira++; durumYaz("Yükleniyor "+sira+"/"+toplam+": "+ad);
+      await dosyaYukle(ad,await dosyaB64(BEKLEYEN[ad]),"Dosya eklendi: "+ad);
+      delete BEKLEYEN[ad];
+    }
+    sira++; durumYaz("Yükleniyor "+sira+"/"+toplam+": veri.js");
+    await dosyaYukle("veri.js",metinB64("window.VERI = "+JSON.stringify(S,null,2)+";\n"),"Site içeriği güncellendi");
+    kirli=false;
+    durumYaz("✔ Yayınlandı — site 1-2 dakika içinde güncellenir","ok");
+    mesaj("Yayınlandı. Site 1-2 dakika içinde güncellenir.");
+  }catch(e){
+    durumYaz("Hata: "+e.message,"hata"); mesaj("Hata: "+e.message);
+  }finally{ btn.disabled=false; }
+};
+
+/* ---- Başlangıç ---- */
+function basla(){
+  S=S||{}; S.aylar=S.aylar||[]; S.haberler=S.haberler||[]; S.fkAlt=S.fkAlt||""; S.fkNot=S.fkNot||"";
+  S.aylar.forEach(m=>{ m.dosyalar=m.dosyalar||[]; });
+  AYLAR.forEach(a=>$("yAy").append(el("option",{value:a},a)));
+  $("hTarih").value=bugun(); $("gAlt").value=S.fkAlt; $("gNot").value=S.fkNot;
+  ayDoldur(); haberYaz();
+}
+function scriptleYukle(){
+  const s=document.createElement("script"); s.src="veri.js?t="+Date.now();
+  s.onload=()=>{ S=JSON.parse(JSON.stringify(window.VERI||{})); basla(); };
+  s.onerror=()=>{ S={}; basla(); mesaj("veri.js bulunamadı; boş başlandı. Bu sayfayı index.html ile aynı klasöre koyun."); };
+  document.head.append(s);
+}
+(async function(){
+  ayarOku(); ayarDoldur();
+  // Bağlıysa en güncel veri.js doğrudan GitHub'dan alınır (yayın gecikmesi karışıklık yaratmasın)
+  if(ayarTamam()){
+    try{
+      const r=await ghFetch(contentsUrl("veri.js"),"GET",null,"application/vnd.github.raw+json");
+      if(r.ok){
+        const m=(await r.text()).replace(/^\s*window\.VERI\s*=\s*/,"").replace(/;\s*$/,"");
+        S=JSON.parse(m); basla(); return;
+      }
+    }catch(e){}
+  }
+  scriptleYukle();
+})();
+</script>
+</body>
+</html>
