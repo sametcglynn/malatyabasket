@@ -22,7 +22,7 @@ window.VERI = {
     {
       "ay": "Şubat",
       "yil": 2027,
-      "aktif": false,
+      "aktif": true,
       "dosyalar": []
     },
     {
