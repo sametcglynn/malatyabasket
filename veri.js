@@ -14,6 +14,14 @@ window.VERI = {
         {
           "ad": "ÜNİ LİG ÇARŞAMBA",
           "url": "UNI_LIG_CARSAMBA.pdf"
+        },
+        {
+          "ad": "ÜNİ LİG PERŞEMBE",
+          "url": "UNI_LIG_PERSEMBE.pdf"
+        },
+        {
+          "ad": "ÜNİ LİG CUMA",
+          "url": "UNI_LIG_CUMA.pdf"
         }
       ]
     },
