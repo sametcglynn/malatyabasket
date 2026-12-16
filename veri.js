@@ -8,8 +8,12 @@ window.VERI = {
       "aktif": true,
       "dosyalar": [
         {
-          "ad": "05.12.2026 / 06.12.2026 ATAMASI",
-          "url": "05_12-06_12_ATAMA_1.pdf"
+          "ad": "ÜNİ LİG SALI",
+          "url": "UNI_LIG_SALI.pdf"
+        },
+        {
+          "ad": "ÜNİ LİG ÇARŞAMBA",
+          "url": "UNI_LIG_CARSAMBA.pdf"
         }
       ]
     },
